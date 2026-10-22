@@ -1,0 +1,26 @@
+{
+  "certification_sha256": "d95aecc2475c4ac1c47d93f7021cfff1544ffb5d3f5a56b92110f7a5cd2d625f",
+  "rule": "descending eligible share, distinct certified R targets; H = R-sys, D = R-org; fixed E",
+  "targets": {
+    "D": {
+      "D-org": "A_SUBMITTED"
+    },
+    "E_common": {
+      "E-A": "A_SUBMITTED",
+      "E-O": "O_SELECTED"
+    },
+    "E_split": {
+      "E-A": "A_SUBMITTED",
+      "E-O": "O_SELECTED"
+    },
+    "H": {
+      "H": "A_ACCEPTED"
+    },
+    "R": {
+      "R-mod": "O_SELECTED",
+      "R-org": "A_SUBMITTED",
+      "R-stb": "O_SENT_BACK",
+      "R-sys": "A_ACCEPTED"
+    }
+  }
+}

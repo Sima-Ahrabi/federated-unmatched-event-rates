@@ -1,0 +1,6 @@
+# Keep the bytes of data and result files unchanged (their SHA-256 values are checked).
+*.csv -text
+*.gz -text
+*.pnml -text
+*.txt -text
+*.json -text

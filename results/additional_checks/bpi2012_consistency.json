@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "design_runs": 300,
+  "clean_cases_checked": 8022,
+  "unedited_case_comparisons": 2058780,
+  "edited_case_records": 347820,
+  "distinct_case_target_operator_keys": 15328,
+  "repeated_deviating_edited_traces": 14616,
+  "cost_or_indicator_mismatches": 0,
+  "compared_fields": [
+    "cost",
+    "deviating_visible_moves",
+    "omission",
+    "violation",
+    "unmatched",
+    "executed",
+    "required"
+  ],
+  "scope": "Saved costs and indicators; not a comparison of complete BPI 2012 alignments."
+}

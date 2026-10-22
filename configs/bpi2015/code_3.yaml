@@ -1,0 +1,39 @@
+# BPI 2015, condition code/3: event order 'code', selection seed 3.
+name: bpi2015_code_3
+sources:
+- path: ../../data/raw/bpi2015/BPIC15_1.xes
+  organization: BPIC15_1
+  sha256: 7591f70d4a4d536ead76a56c2fa493fbe22bf2ec7e06c8ddd29da79bd666e516
+- path: ../../data/raw/bpi2015/BPIC15_2.xes
+  organization: BPIC15_2
+  sha256: fd7704bd3c473afe04cf003ea3220a24d6dcd521fa6c639fb8475dd0826201a6
+- path: ../../data/raw/bpi2015/BPIC15_3.xes
+  organization: BPIC15_3
+  sha256: 920985874a9ccba1f86aba138e796a4ce9a37f06f90d311fcb4c27dfca7dd6b7
+- path: ../../data/raw/bpi2015/BPIC15_4.xes
+  organization: BPIC15_4
+  sha256: f508c083b972821de17d47a335f0905d108f1b9654a4db0aed9dc8c4ef8f0494
+- path: ../../data/raw/bpi2015/BPIC15_5.xes
+  organization: BPIC15_5
+  sha256: 48ca302b19b5aa4964cd85b67a306e484655159ab2b55cf3c487ee7eb66d51ed
+input:
+  activity: concept:name
+  order: code
+model:
+  path: ../../data/bpi2015/reference_model.pnml
+  sha256: 12f7b87a825d6be6a3864689c2ee60012a3dada5d8d2dd0a538e108b6ae1cb14
+alignment:
+  policy: canonical
+  tie_salt: 3
+  lp_solver: cvxopt
+  timeout_per_trace: null
+  timeout_per_log: null
+  variant_cache: true
+analysis:
+  low: 0.05
+  high: 0.1
+  var: 0.05
+  alpha: 0.05
+  m_min: 30
+precision_local: false
+output_dir: ../../runs

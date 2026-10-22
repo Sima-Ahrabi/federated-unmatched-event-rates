@@ -1,0 +1,73 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<pnml>
+  <net id="demo_sequence" type="http://www.pnml.org/version-2009/grammar/pnmlcoremodel">
+    <name>
+      <text>demo_sequence</text>
+    </name>
+    <page id="n0">
+      <place id="p0">
+        <name>
+          <text>p0</text>
+        </name>
+        <initialMarking>
+          <text>1</text>
+        </initialMarking>
+      </place>
+      <place id="p3">
+        <name>
+          <text>p3</text>
+        </name>
+      </place>
+      <place id="p4">
+        <name>
+          <text>p4</text>
+        </name>
+      </place>
+      <place id="p2">
+        <name>
+          <text>p2</text>
+        </name>
+      </place>
+      <place id="p1">
+        <name>
+          <text>p1</text>
+        </name>
+      </place>
+      <transition id="t_A">
+        <name>
+          <text>A</text>
+        </name>
+      </transition>
+      <transition id="t_D">
+        <name>
+          <text>D</text>
+        </name>
+      </transition>
+      <transition id="t_C">
+        <name>
+          <text>C</text>
+        </name>
+      </transition>
+      <transition id="t_B">
+        <name>
+          <text>B</text>
+        </name>
+      </transition>
+      <arc id="140184913603584" source="p0" target="t_A"/>
+      <arc id="140184913603968" source="p2" target="t_C"/>
+      <arc id="140184913603776" source="p1" target="t_B"/>
+      <arc id="140184913604160" source="p3" target="t_D"/>
+      <arc id="140184913603632" source="t_A" target="p1"/>
+      <arc id="140184913603824" source="t_B" target="p2"/>
+      <arc id="140184913604016" source="t_C" target="p3"/>
+      <arc id="140184913604208" source="t_D" target="p4"/>
+    </page>
+    <finalmarkings>
+      <marking>
+        <place idref="p4">
+          <text>1</text>
+        </place>
+      </marking>
+    </finalmarkings>
+  </net>
+</pnml>

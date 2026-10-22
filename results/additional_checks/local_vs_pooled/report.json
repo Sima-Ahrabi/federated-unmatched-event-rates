@@ -1,0 +1,20 @@
+{
+  "configuration": "bpi2015_code_0",
+  "cases": 5649,
+  "deviating_cases": 2623,
+  "alignment_differences": 0,
+  "pooled_count_differences": 0.0,
+  "pooled_rate_max_abs_difference": 0.0,
+  "original_run": {
+    "case_detail_differences": 0,
+    "local_table_differences": 0,
+    "profile_differences": {
+      "label": 0,
+      "descriptor": 0,
+      "J": 0,
+      "mu": 0,
+      "sigma": 0,
+      "p_value": 0
+    }
+  }
+}
