@@ -1,0 +1,65 @@
+{
+  "purpose": "BPI 2015 sensitivity check: activity set and reference model from a reference half, profile on the evaluation half",
+  "configuration": {
+    "file": "code_0.yaml",
+    "sha256": "1a105631de036e5bdc249ea64fa51f5862c887c01f1443f8b02269a35e35728d"
+  },
+  "logs": [
+    {
+      "organization": "BPIC15_1",
+      "sha256": "7591f70d4a4d536ead76a56c2fa493fbe22bf2ec7e06c8ddd29da79bd666e516"
+    },
+    {
+      "organization": "BPIC15_2",
+      "sha256": "fd7704bd3c473afe04cf003ea3220a24d6dcd521fa6c639fb8475dd0826201a6"
+    },
+    {
+      "organization": "BPIC15_3",
+      "sha256": "920985874a9ccba1f86aba138e796a4ce9a37f06f90d311fcb4c27dfca7dd6b7"
+    },
+    {
+      "organization": "BPIC15_4",
+      "sha256": "f508c083b972821de17d47a335f0905d108f1b9654a4db0aed9dc8c4ef8f0494"
+    },
+    {
+      "organization": "BPIC15_5",
+      "sha256": "48ca302b19b5aa4964cd85b67a306e484655159ab2b55cf3c487ee7eb66d51ed"
+    }
+  ],
+  "input_rules": {
+    "activity": "concept:name",
+    "order": "code"
+  },
+  "split": {
+    "seed": 20151,
+    "rule": "per municipality, cases sorted by SHA-256 of '<seed>|<municipality>|<case id>'; the first floor(n/2) cases form the reference half, the others the evaluation half"
+  },
+  "activity_set": {
+    "size": 30,
+    "rule": "most frequent activities (number of events) of the pooled reference half after the input rules; equal counts ordered by activity name"
+  },
+  "discovery": {
+    "algorithm": "pm4py.discover_petri_net_inductive (Inductive Miner infrequent)",
+    "noise_threshold": 0.1,
+    "input": "reference-half traces projected on the activity set, in the configured event order; empty projected traces included",
+    "names": "visible transitions renamed t_<activity>; discovery run twice and must give the same model"
+  },
+  "model_requirements": "additional_checks/reference_models.py: all requirements true and the PM4Py empty-trace alignment equal to an independent shortest-path search",
+  "alignment": {
+    "policy": "canonical",
+    "tie_salt": 0,
+    "lp_solver": "cvxopt",
+    "timeout_per_trace": null,
+    "timeout_per_log": null,
+    "variant_cache": true
+  },
+  "analysis": {
+    "low": 0.05,
+    "high": 0.1,
+    "var": 0.05,
+    "alpha": 0.05,
+    "m_min": 30
+  },
+  "evaluation": "profile of the evaluation half (main result); then comparison with the findings (organization-specific or high pooled rate) of results/bpi2015/code_0",
+  "rules_sha256": "e4a7b9a3917b154033d3b172625bc98a9ab37e63a1605dea97feae4f5bc0a054"
+}

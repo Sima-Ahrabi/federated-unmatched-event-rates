@@ -41,6 +41,56 @@ INDICATOR_DEFINITIONS = (
     "model run contains e"
 )
 COSTS = {"log": 10000, "visible_model": 10000, "invisible_model": 1, "sync": 0}
+K = COSTS["log"]  # cost of a log move and of a visible model move
+
+
+def move_counts(alignment):
+    """Counts of one alignment, taken directly from its moves.
+
+    Returns (D, Q, n): D = log moves + visible model moves (deviations), Q = silent
+    model moves, n = moves with a log side (the length of the aligned trace).  D is not
+    derived from floor(cost / K), which is correct only when Q < K.
+    """
+    d = q = n = 0
+    for (log_id, model_id), (_, model_label) in alignment:
+        has_log, has_model = log_id != ">>", model_id != ">>"
+        n += has_log
+        if has_log and not has_model:
+            d += 1
+        elif has_model and not has_log:
+            if model_label is None:
+                q += 1
+            else:
+                d += 1
+    return d, q, n
+
+
+def fitness_fields(alignment, d0, q0, out_of_model=0):
+    """Deviation-count fitness of one selected alignment (paper, trace-fitness equation).
+
+    f = 1 - D / (|sigma| + D(<>)), and f = 1 when this denominator is zero.  The value
+    is reported only when Q < K holds for this alignment and for the selected alignment
+    of the empty trace (q0); otherwise ``fitness`` is None and ``fitness_condition`` is
+    False.  The activity indicators do not depend on this condition.
+    """
+    d, q, n = move_counts(alignment)
+    valid = q < K and q0 < K
+    out = {
+        "deviations": d,
+        "silent_moves": q,
+        "trace_length": n,
+        "empty_trace_deviations": d0,
+        "empty_trace_silent_moves": q0,
+        "fitness_condition": valid,
+        "fitness": None,
+        "fitness_with_out_of_model": None,
+    }
+    if valid:
+        den = n + d0
+        out["fitness"] = 1.0 if den == 0 else 1 - d / den
+        den_m = den + out_of_model
+        out["fitness_with_out_of_model"] = 1.0 if den_m == 0 else 1 - (d + out_of_model) / den_m
+    return out
 
 
 def model_fingerprint(net, im, fm):
@@ -186,20 +236,17 @@ def compute_alignments(cases, net, im, fm, settings, salt="from_settings"):
     """Optimal alignments with explicit costs and the canonical selection policy.
 
     Costs: synchronous move 0, log move and visible model move K = 10000, silent model
-    move 1, so the cost of an alignment is C = K*D + Q.  The search minimizes C;
-    D = floor(C/K) holds whenever Q < K, which is checked for the reported experiments
-    but not guaranteed for every net.  Trace fitness is PM4Py's value,
-    1 - floor(cost/K) / floor(bwc/K), where bwc is the cost of the alignment that
-    uses only log moves and the model moves of the empty trace.
+    move 1, so the cost of an alignment is C = K*D + Q.  The search minimizes C.
+    D and Q are counted directly from the moves of each selected alignment
+    (``move_counts``), and so are D(<>) and Q(<>) of the selected alignment of the
+    empty trace.  ``fitness`` is the deviation-count fitness of the paper,
+    1 - D / (|sigma| + D(<>)), with value 1 for a zero denominator; it is None when
+    Q >= K for this alignment or for the empty-trace alignment.  PM4Py's own value,
+    1 - floor(C/K) / floor(bwc/K) (0 for a zero denominator), is kept as
+    ``pm4py_fitness``; the two agree whenever Q < K and the denominator is positive.
     """
     if salt == "from_settings":
         salt = alignment_policy(settings)
-    params = {"ret_tuple_as_trans_desc": True, "show_progress_bar": False}
-    # No time limit by default (null = PM4Py's unlimited default).  A limit that is
-    # hit returns no alignment, and replay_one then stops the run.
-    for key, name in (("timeout_per_trace", "max_align_time_trace"), ("timeout_per_log", "max_align_time")):
-        if settings.get(key) is not None:
-            params[name] = float(settings[key])
     solver = lp_solver_name(settings)
     alphabet = {t.label for t in net.transitions if t.label is not None}
     if settings.get("project_out_of_model", True):
@@ -215,19 +262,7 @@ def compute_alignments(cases, net, im, fm, settings, salt="from_settings"):
     store = _VARIANT_CACHE.setdefault(key, {}) if use_cache else {}
     todo = [p for p in dict.fromkeys(c.events for c in projected) if p not in store]
     if todo:
-        with lp_solver(solver), canonical_policy(salt):
-            n, i, f = canonical_copy(net, im, fm)
-            params["model_cost_function"] = {t: 1 if t.label is None else 10000 for t in n.transitions}
-            params["sync_cost_function"] = {t: 0 for t in n.transitions}
-            todo_cases = [replace(projected[0], uid=f"v{j}", events=v) for j, v in enumerate(todo)]
-            aligned = align.apply_log(
-                to_log(todo_cases),
-                n,
-                i,
-                f,
-                variant=align.Variants.VERSION_STATE_EQUATION_A_STAR,
-                parameters=params,
-            )
+        aligned = _align(todo, net, im, fm, settings, salt, solver)
         fresh = dict(zip(todo, aligned))
         for v, r in fresh.items():
             if isinstance(r, dict):  # a failed alignment (None) is never cached
@@ -235,6 +270,7 @@ def compute_alignments(cases, net, im, fm, settings, salt="from_settings"):
     else:
         fresh = {}
     raw = [fresh[p.events] if p.events in fresh else store[p.events] for p in projected]
+    d0 = q0 = None
     results = []
     for c, p, r in zip(cases, projected, raw):
         if not isinstance(r, dict):
@@ -244,12 +280,66 @@ def compute_alignments(cases, net, im, fm, settings, salt="from_settings"):
         m = len(c.events) - len(project(c.events, alphabet))
         r["out_of_model_events"] = m
         if not settings.get("project_out_of_model", True):
-            m = 0  # the out-of-model events are already inside cost and bwc
-        if r.get("cost") is not None and r.get("bwc") is not None:
-            dev, den = r["cost"] // 10000, r["bwc"] // 10000
-            r["fitness_with_out_of_model"] = 1 - (dev + m) / (den + m) if den + m > 0 else 0.0
+            m = 0  # the out-of-model events are already inside the aligned trace
+        if r.get("alignment") is not None:
+            if d0 is None:
+                d0, q0 = empty_trace_counts(net, im, fm, settings, salt)
+            if "pm4py_fitness" not in r:
+                r["pm4py_fitness"] = r.get("fitness")
+            r.update(fitness_fields(r["alignment"], d0, q0, m))
         results.append(r)
     return results
+
+
+def _align(variants, net, im, fm, settings, salt, solver):
+    """Align the given traces (tuples of labels) with the canonical selection policy."""
+    from .data import Case
+
+    params = {"ret_tuple_as_trans_desc": True, "show_progress_bar": False}
+    # No time limit by default (null = PM4Py's unlimited default).  A limit that is
+    # hit returns no alignment, and replay_one then stops the run.
+    for key, name in (("timeout_per_trace", "max_align_time_trace"), ("timeout_per_log", "max_align_time")):
+        if settings.get(key) is not None:
+            params[name] = float(settings[key])
+    with lp_solver(solver), canonical_policy(salt):
+        n, i, f = canonical_copy(net, im, fm)
+        params["model_cost_function"] = {t: 1 if t.label is None else K for t in n.transitions}
+        params["sync_cost_function"] = {t: 0 for t in n.transitions}
+        todo_cases = [Case(f"v{j}", f"v{j}", "variant", tuple(v)) for j, v in enumerate(variants)]
+        return align.apply_log(
+            to_log(todo_cases),
+            n,
+            i,
+            f,
+            variant=align.Variants.VERSION_STATE_EQUATION_A_STAR,
+            parameters=params,
+        )
+
+
+_EMPTY_CACHE = {}
+
+
+def empty_trace_counts(net, im, fm, settings, salt="from_settings"):
+    """D(<>) and Q(<>) of the selected alignment of the empty trace, counted from its moves.
+
+    Computed with the same costs, selection seed and LP solver as the case alignments,
+    once per model, seed and solver.
+    """
+    if salt == "from_settings":
+        salt = alignment_policy(settings)
+    solver = lp_solver_name(settings)
+    key = (net_fingerprint(net, im, fm), salt, solver)
+    if salt is not None and key in _EMPTY_CACHE:
+        return _EMPTY_CACHE[key]
+    r = _align([()], net, im, fm, settings, salt, solver)[0]
+    if not isinstance(r, dict) or r.get("alignment") is None:
+        raise RuntimeError("The empty trace has no alignment; fitness cannot be computed")
+    d0, q0, n0 = move_counts(r["alignment"])
+    if n0 != 0:
+        raise RuntimeError("The alignment of the empty trace contains a log move")
+    if salt is not None:
+        _EMPTY_CACHE[key] = (d0, q0)
+    return d0, q0
 
 
 _VARIANT_CACHE = {}
@@ -294,6 +384,11 @@ def signatures(cases, net, im, fm, settings, reuse=None, salt="from_settings", d
     om, vi, un, lam = Counter(), Counter(), Counter(), Counter()
     required, executed, involved = Counter(), Counter(), Counter()  # denominators of conditional rates
     label_set = set(labels)
+    used_salt = alignment_policy(settings) if salt == "from_settings" else salt
+    # D(<>) and Q(<>) of the selected empty-trace alignment, also for reused alignments
+    d0, q0 = empty_trace_counts(net, im, fm, settings, used_salt)
+    projecting = settings.get("project_out_of_model", True)
+    fit_rows = []  # per case: fitness fields counted from the selected alignment
     rows_case = []
     ties = {"raw": Counter(), "projected": Counter()}
     ties_known = True
@@ -301,6 +396,9 @@ def signatures(cases, net, im, fm, settings, reuse=None, salt="from_settings", d
     case_hash = hashlib.sha256()
     for case, result in zip(cases, results):
         o, v, u = replay_one(result, case, net, im, fm)
+        m_out = len(case.events) - len(project(case.events, label_set)) if projecting else 0
+        ff = fitness_fields(result["alignment"], d0, q0, m_out)
+        fit_rows.append(ff)
         om.update(o)
         vi.update(v)
         un.update(u)
@@ -328,10 +426,10 @@ def signatures(cases, net, im, fm, settings, reuse=None, salt="from_settings", d
                 {
                     "case_uid": case.uid,
                     "cost": result.get("cost"),
-                    "deviating_visible_moves": (
-                        int(result["cost"] // 10000) if result.get("cost") is not None else None
-                    ),
-                    "fitness": result.get("fitness"),
+                    # D counted from the moves (log moves + visible model moves)
+                    "deviating_visible_moves": ff["deviations"],
+                    # None when Q >= K (see fitness_fields)
+                    "fitness": ff["fitness"],
                     "out_of_model_events": result.get("out_of_model_events"),
                     "omission": "|".join(sorted(o)),
                     "violation": "|".join(sorted(v)),
@@ -365,10 +463,23 @@ def signatures(cases, net, im, fm, settings, reuse=None, salt="from_settings", d
         }
         for e in labels
     ]
-    fitness = [float(r["fitness"]) for r in results if r.get("fitness") is not None]
-    costs = [float(r["cost"]) // 10000 for r in results if r.get("cost") is not None]
-    bwc = [float(r["bwc"]) // 10000 for r in results if r.get("bwc") is not None]
-    used_salt = alignment_policy(settings) if salt == "from_settings" else salt
+    # Fitness from the directly counted D, Q and |sigma|.  It is reported only when every
+    # selected alignment, including the empty-trace alignment, has Q < K; otherwise the
+    # fitness values are None and the reason is recorded.  Counts and labels are unaffected.
+    valid = all(ff["fitness_condition"] for ff in fit_rows)
+    deviations = [ff["deviations"] for ff in fit_rows]
+    denominators = [ff["trace_length"] + d0 for ff in fit_rows]  # |sigma| + D(<>)
+    fitness = [ff["fitness"] for ff in fit_rows] if valid else []
+    max_q = max([q0] + [ff["silent_moves"] for ff in fit_rows])
+    if valid:
+        reason = None
+    else:
+        high = sum(ff["silent_moves"] >= K for ff in fit_rows)
+        reason = (
+            f"Q >= K = {K} in {high} selected case alignment(s)"
+            + (" and in the empty-trace alignment" if q0 >= K else "")
+            + "; deviation-count fitness is not reported"
+        )
     out_of_model = int(sum(r.get("out_of_model_events", 0) for r in results if isinstance(r, dict)))
     events = sum(len(c.events) for c in cases)
     metadata = {
@@ -376,23 +487,28 @@ def signatures(cases, net, im, fm, settings, reuse=None, salt="from_settings", d
         "events": events,
         "projected_events": events - out_of_model,
         "alignment_seconds": time.perf_counter() - start,
-        "mean_trace_fitness": float(np.mean(fitness)) if fitness else None,
+        "mean_trace_fitness": float(np.mean(fitness)) if valid else None,
         "mean_trace_fitness_with_out_of_model": (
-            float(np.mean([r["fitness_with_out_of_model"] for r in results]))
-            if all(isinstance(r, dict) and r.get("fitness_with_out_of_model") is not None for r in results)
-            else None
+            float(np.mean([ff["fitness_with_out_of_model"] for ff in fit_rows])) if valid else None
         ),
         "out_of_model_events": out_of_model,
-        # log fitness: 1 - sum of deviations / sum of (|trace| + D(<>))
+        # log fitness: 1 - sum of deviations / sum of (|trace| + D(<>)); 1 for a zero denominator
         "log_fitness": (
-            float(1 - sum(costs) / sum(bwc)) if bwc and len(bwc) == len(costs) and sum(bwc) > 0 else None
+            (float(1 - sum(deviations) / sum(denominators)) if sum(denominators) > 0 else 1.0)
+            if valid
+            else None
         ),
         # the two sums of the log fitness and the sum of trace fitness: the federation
         # values follow exactly from these shared numbers
-        "sum_deviations": int(sum(costs)) if len(costs) == len(cases) else None,
-        "sum_bwc": int(sum(bwc)) if len(bwc) == len(cases) else None,
-        "sum_trace_fitness": float(sum(fitness)) if len(fitness) == len(cases) else None,
-        "perfectly_fitting_cases": int(sum(c == 0 for c in costs)),
+        "sum_deviations": int(sum(deviations)) if valid else None,
+        "sum_bwc": int(sum(denominators)) if valid else None,  # sum of |sigma| + D(<>)
+        "sum_trace_fitness": float(sum(fitness)) if valid else None,
+        "fitness_valid": valid,
+        "fitness_unavailable_reason": reason,
+        "max_silent_moves": int(max_q),
+        "empty_trace_deviations": int(d0),
+        "empty_trace_silent_moves": int(q0),
+        "perfectly_fitting_cases": int(sum(d == 0 for d in deviations)),
         "empty_projected_cases": empty_projected,  # kept and aligned
         "failed_cases": 0,  # any failed alignment stops the run (replay_one raises)
         "tie_statistics": {k: dict(v) for k, v in ties.items()} if ties_known else None,
@@ -409,9 +525,10 @@ def signatures(cases, net, im, fm, settings, reuse=None, salt="from_settings", d
 class FitOracle:
     """Does a sequence fit the model perfectly?
 
-    Uses only the optimal alignment cost (no visible deviation), which is the same
-    for every optimal alignment.  It is therefore independent of the selection policy
-    and of the activity attribution being evaluated.
+    Uses only the number of visible deviations D of an optimal alignment, counted from
+    its moves.  With Q < K (checked; the oracle stops otherwise), D = floor(C/K) is the
+    same for every optimal alignment, so the answer is independent of the selection
+    policy and of the activity attribution being evaluated.
     """
 
     def __init__(self, net, im, fm, settings):
@@ -428,10 +545,15 @@ class FitOracle:
         cases = [Case(f"v{i}", f"v{i}", "oracle", s) for i, s in enumerate(todo)]
         results = compute_alignments(cases, self.net, self.im, self.fm, self.settings)
         for s, r in zip(todo, results):
-            if not isinstance(r, dict) or r.get("cost") is None:
+            if not isinstance(r, dict) or r.get("alignment") is None:
                 raise RuntimeError("Fitting oracle could not align a sequence")
-            self.costs[s] = int(r["cost"] // 10000)
-            self.cache[s] = self.costs[s] == 0
+            d, q, _ = move_counts(r["alignment"])
+            if q >= K:
+                # With Q >= K, a minimum-cost alignment may prefer a deviation to a long
+                # silent path, so D = 0 no longer decides whether the sequence fits.
+                raise RuntimeError(f"Fitting oracle: an optimal alignment has Q >= K = {K} silent moves")
+            self.costs[s] = d
+            self.cache[s] = d == 0
 
     def __call__(self, events):
         events = tuple(events)

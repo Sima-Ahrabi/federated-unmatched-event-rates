@@ -1,0 +1,105 @@
+{
+  "bpi2015_code0": {
+    "tests": 300,
+    "alpha_bonferroni": 0.0001666666666666667,
+    "activities": 30,
+    "activities_with_significant_pair_bonferroni": 11,
+    "activities_with_significant_pair_uncorrected": 19,
+    "flagged_by_label": {
+      "organization-specific": 5,
+      "stable": 4,
+      "systematic": 2
+    },
+    "labels": {
+      "stable": 22,
+      "organization-specific": 5,
+      "systematic": 3
+    },
+    "organization_specific_all_flagged": true,
+    "organization_specific_with_significant_high_low_pair": 5,
+    "organization_specific_high_low_pairs": [
+      15,
+      18
+    ],
+    "high_pooled_not_flagged": [
+      "01_HOOFD_500"
+    ],
+    "low_pooled_flagged": {
+      "01_HOOFD_011": {
+        "mu": 0.012294009939837824,
+        "min_rate": 0.0012836970474967907,
+        "max_rate": 0.06271186440677966,
+        "significant_pairs": 4
+      },
+      "01_HOOFD_065_2": {
+        "mu": 0.049601959583588484,
+        "min_rate": 0.015360983102918587,
+        "max_rate": 0.08207705192629816,
+        "significant_pairs": 2
+      },
+      "01_HOOFD_200": {
+        "mu": 0.036034115138592754,
+        "min_rate": 0.012744265080713678,
+        "max_rate": 0.05786802030456853,
+        "significant_pairs": 2
+      },
+      "01_HOOFD_370": {
+        "mu": 0.024138798089011818,
+        "min_rate": 0.002014098690835851,
+        "max_rate": 0.04599659284497445,
+        "significant_pairs": 3
+      }
+    }
+  },
+  "bpi2012_controlled": {
+    "design_H": {
+      "runs": 60,
+      "runs_with_significant_pair_bonferroni": 59,
+      "significant_pairs": [
+        199,
+        700
+      ],
+      "recovered_high_pooled_by_rule": 60,
+      "smallest_local_rate": 0.15789473684210525
+    },
+    "R_equal_rate_targets_runs_with_significant_pair_bonferroni": {
+      "R-sys": 0,
+      "R-mod": 2,
+      "R-stb": 1
+    },
+    "R_equal_rate_targets_runs_with_significant_pair_uncorrected": {
+      "R-sys": 16,
+      "R-mod": 14,
+      "R-stb": 17
+    },
+    "organization_specific_targets": {
+      "R R-org": {
+        "runs": 60,
+        "with_significant_pair_bonferroni": 60,
+        "with_significant_high_low_pair_bonferroni": 60,
+        "recovered_by_rule": 60
+      },
+      "D D-org": {
+        "runs": 60,
+        "with_significant_pair_bonferroni": 60,
+        "with_significant_high_low_pair_bonferroni": 60,
+        "recovered_by_rule": 60
+      },
+      "E_split E-A": {
+        "runs": 60,
+        "with_significant_pair_bonferroni": 60,
+        "with_significant_high_low_pair_bonferroni": 60,
+        "recovered_by_rule": 60
+      },
+      "E_split E-O": {
+        "runs": 60,
+        "with_significant_pair_bonferroni": 60,
+        "with_significant_high_low_pair_bonferroni": 60,
+        "recovered_by_rule": 60
+      }
+    },
+    "unedited_activity_runs": 4500,
+    "unedited_with_significant_pair_bonferroni": 0,
+    "unedited_with_significant_pair_uncorrected": 10
+  }
+}

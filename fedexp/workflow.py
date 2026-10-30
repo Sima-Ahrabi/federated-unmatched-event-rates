@@ -190,19 +190,26 @@ def organization_summary_fields(meta):
 
 
 def federation_fitness(metas):
-    """Federation fitness from the shared sums (not the case-weighted mean of local log fitness)."""
+    """Federation fitness from the shared sums (not the case-weighted mean of local log fitness).
+
+    A valid zero denominator (all traces empty and D(<>) = 0) gives fitness 1, as in the
+    paper.  If any local summary marks its fitness as invalid (Q >= K) or lacks the sums,
+    the federation fitness is withheld (None) and the reason is reported.
+    """
     cases = sum(m["cases"] for m in metas)
-    have = all(m.get("sum_deviations") is not None and m.get("sum_bwc") is not None for m in metas)
-    den = sum(m["sum_bwc"] for m in metas) if have else 0
-    return {
-        "cases": cases,
-        "log_fitness": 1 - sum(m["sum_deviations"] for m in metas) / den if den > 0 else None,
-        "mean_trace_fitness": (
-            sum(m["sum_trace_fitness"] for m in metas) / cases
-            if all(m.get("sum_trace_fitness") is not None for m in metas)
-            else None
-        ),
-    }
+    out = {"cases": cases, "log_fitness": None, "mean_trace_fitness": None}
+    invalid = [str(m.get("organization", j)) for j, m in enumerate(metas, start=1) if m.get("fitness_valid") is False]
+    if invalid:
+        out["fitness_unavailable_reason"] = "fitness not valid (Q >= K) in the summaries of: " + ", ".join(invalid)
+        return out
+    if all(m.get("sum_deviations") is not None and m.get("sum_bwc") is not None for m in metas):
+        den = sum(m["sum_bwc"] for m in metas)
+        out["log_fitness"] = 1 - sum(m["sum_deviations"] for m in metas) / den if den > 0 else 1.0
+    else:
+        out["fitness_unavailable_reason"] = "a local summary has no fitness sums"
+    if cases > 0 and all(m.get("sum_trace_fitness") is not None for m in metas):
+        out["mean_trace_fitness"] = sum(m["sum_trace_fitness"] for m in metas) / cases
+    return out
 
 
 def save_alignments(path, cases, results):

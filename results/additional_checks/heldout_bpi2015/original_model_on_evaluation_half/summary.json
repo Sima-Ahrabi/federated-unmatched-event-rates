@@ -1,0 +1,30 @@
+{
+  "A_equals_paper_code0": true,
+  "labels": {
+    "A_original_all": {
+      "stable": 22,
+      "organization-specific": 5,
+      "systematic": 3
+    },
+    "B_original_evaluation_half": {
+      "stable": 22,
+      "organization-specific": 5,
+      "systematic": 3
+    },
+    "C_heldout_evaluation_half": {
+      "stable": 22,
+      "organization-specific": 6,
+      "systematic": 2
+    }
+  },
+  "activities_with_a_finding_in_A_B_or_C": 11,
+  "label_changes_A_to_B": [],
+  "label_changes_B_to_C": [
+    "01_HOOFD_180",
+    "01_HOOFD_500",
+    "01_HOOFD_510_1",
+    "08_AWB45_005",
+    "09_AH_I_010",
+    "11_AH_II_010"
+  ]
+}

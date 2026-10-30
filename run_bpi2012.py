@@ -1,4 +1,4 @@
-"""BPI 2012: certification, controlled experiments (RQ1, RQ3) and random-assignment control (RQ2).
+"""BPI 2012: certification, controlled experiments (RQ2-RQ4) and random-assignment control (RQ2).
 
 Run from the repository root, in this order:
     python run_bpi2012.py certify                      # certification of the 51 activity-edit pairs
@@ -38,7 +38,6 @@ from fedexp.benchmark import (
     select_designs,
     design_spec,
     truth_tables,
-    predicted_probability,
     partition_case_tables,
     prepare_case_matrix,
     summarize_partitions,
@@ -328,34 +327,8 @@ def run_controlled(ftype, seed):
                 groups, changed, manifest, model, labels, sub, name.startswith("E_")
             )
             roles = expected_roles(name, targets)
-            J = int(obs.J.iloc[0])
             for role, expected in roles.items():
                 target = targets[name][role]
-                exposures = []
-                q = []
-                for org in sorted(groups):
-                    exposure = int(sum(target in c.events for c in groups[org]))
-                    exposures.append(exposure)
-                    matched = summary[(summary.organization == org) & (summary.target == target)]
-                    # The paired E designs edit 20 % of ALL cases in the organizations of the
-                    # target's half (E_common: all organizations); convert to exposed cases.
-                    if name.startswith("E_"):
-                        selected = (
-                            (role == "E-A")
-                            if name == "E_common"
-                            else (
-                                (role == "E-A" and int(org[1:]) <= len(groups) // 2)
-                                or (role == "E-O" and int(org[1:]) > len(groups) // 2)
-                            )
-                        )
-                        desired = 0.20 * len(groups[org]) if selected else 0
-                        q.append(desired / exposure if exposure else 0)
-                    else:
-                        q.append(float(matched.requested_rate.iloc[0]) if len(matched) else 0.0)
-                # Binomial prediction of the designed label (2000 draws, seed 11).
-                predicted = predicted_probability(
-                    exposures, q, J, expected, draws=2000, mc_draws=10000, seed=11
-                )
                 # Attribution of each target separately.
                 role_attr = attr.get(
                     target,
@@ -375,12 +348,9 @@ def run_controlled(ftype, seed):
                         "realized_truth_agreement": bool(
                             obs.loc[target, "label"] == truth.loc[target, "label"]
                         ),
-                        "predicted_probability": predicted,
                         "attribution_rate": role_attr["lambda_attribution_rate"],
                         "isolated_attribution_rate": role_attr["isolated_attribution_rate"],
                         "target_modified_cases": role_attr["modified_cases"],
-                        "mc_draws_prediction": 10000,
-                        "draws_prediction": 2000,
                     }
                 )
             off = obs.loc[~obs.index.isin([i["target"] for i in spec["injections"]])]
@@ -684,7 +654,6 @@ def summarize():
     for (design, role), g in df.groupby(["design", "role"]):
         count = int(g.recovered.sum())
         n = len(g)
-        lo, hi = protocol.clopper_pearson(count, n)
         by_target.append(
             {
                 "design": design,
@@ -692,8 +661,6 @@ def summarize():
                 "n": n,
                 "recovered": count,
                 "recovery_rate": count / n,
-                "ci95_low": lo,
-                "ci95_high": hi,
                 "realized_truth_agreement": float(g.realized_truth_agreement.mean()),
             }
         )
@@ -705,9 +672,6 @@ def summarize():
                     "federation_type": ftype,
                     "n_seeds": len(c),
                     "recovered": int(c.recovered.sum()),
-                    "predicted_probability_mean": float(c.predicted_probability.mean()),
-                    "predicted_probability_min": float(c.predicted_probability.min()),
-                    "predicted_probability_max": float(c.predicted_probability.max()),
                 }
             )
     fit = pd.DataFrame(fitness)

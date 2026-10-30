@@ -1,0 +1,11 @@
+design,role,element,expected_label,runs,recovered_by_rule,runs_any_significant_pair_bonferroni,significant_pairs_bonferroni,pairs,runs_significant_high_low_pair_bonferroni,runs_any_significant_pair_uncorrected,smallest_local_rate
+D,D-org,A_SUBMITTED,organization-specific,60,60,60,220,700,60,60,0.0
+E_common,E-A,A_SUBMITTED,systematic,60,60,0,0,700,0,3,0.1703056768558952
+E_common,E-O,O_SELECTED,stable,60,60,0,0,700,0,0,0.0
+E_split,E-A,A_SUBMITTED,organization-specific,60,60,60,420,700,60,60,0.0
+E_split,E-O,O_SELECTED,organization-specific,60,60,60,421,700,60,60,0.0
+H,H,A_ACCEPTED,systematic,60,60,59,199,700,0,60,0.15789473684210525
+R,R-mod,O_SELECTED,moderate,60,59,2,2,700,1,14,0.0213903743315508
+R,R-org,A_SUBMITTED,organization-specific,60,60,60,220,700,60,60,0.0
+R,R-stb,O_SENT_BACK,stable,60,60,1,1,700,0,17,0.0
+R,R-sys,A_ACCEPTED,systematic,60,60,0,0,700,0,16,0.0893854748603352

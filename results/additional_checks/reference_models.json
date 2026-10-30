@@ -1,0 +1,76 @@
+{
+  "bpi2012": {
+    "file": "data/bpi2012/reference_model.pnml",
+    "sha256": "ea39294402e06806f736a4df1f0b4761de6db4d6b3605adc6744427f9392a205",
+    "places": 32,
+    "transitions": 36,
+    "visible_transitions": 17,
+    "silent_transitions": 19,
+    "arcs": 84,
+    "requirements": {
+      "explicit_markings": true,
+      "unique_place_names": true,
+      "unique_transition_names": true,
+      "one_visible_transition_per_activity": true,
+      "unique_arcs": true,
+      "arcs_between_existing_nodes": true,
+      "ordinary_arcs": true,
+      "arc_weights": [
+        1
+      ]
+    },
+    "empty_trace": {
+      "optimal_cost": 20003,
+      "D": 2,
+      "Q": 3,
+      "Q_below_K": true,
+      "markings_searched": 11,
+      "fewest_visible_transitions_of_a_complete_run": 2,
+      "silent_transitions_of_that_run": 3,
+      "selected_alignment": {
+        "cost": 20003,
+        "D": 2,
+        "Q": 3
+      },
+      "selected_equals_search": true
+    },
+    "pm4py_import_agrees": true
+  },
+  "bpi2015": {
+    "file": "data/bpi2015/reference_model.pnml",
+    "sha256": "12f7b87a825d6be6a3864689c2ee60012a3dada5d8d2dd0a538e108b6ae1cb14",
+    "places": 68,
+    "transitions": 105,
+    "visible_transitions": 30,
+    "silent_transitions": 75,
+    "arcs": 222,
+    "requirements": {
+      "explicit_markings": true,
+      "unique_place_names": true,
+      "unique_transition_names": true,
+      "one_visible_transition_per_activity": true,
+      "unique_arcs": true,
+      "arcs_between_existing_nodes": true,
+      "ordinary_arcs": true,
+      "arc_weights": [
+        1
+      ]
+    },
+    "empty_trace": {
+      "optimal_cost": 30015,
+      "D": 3,
+      "Q": 15,
+      "Q_below_K": true,
+      "markings_searched": 834,
+      "fewest_visible_transitions_of_a_complete_run": 3,
+      "silent_transitions_of_that_run": 15,
+      "selected_alignment": {
+        "cost": 30015,
+        "D": 3,
+        "Q": 15
+      },
+      "selected_equals_search": true
+    },
+    "pm4py_import_agrees": true
+  }
+}

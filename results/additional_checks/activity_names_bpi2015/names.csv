@@ -1,0 +1,38 @@
+element,name_en,name_nl,events
+01_HOOFD_010,register submission date request,registratie datum binnenkomst aanvraag,5644
+01_HOOFD_011,OLO messaging active,OLO berichtenverkeer actief,3823
+01_HOOFD_015,phase application received,fase aanvraag ontvangen,5644
+01_HOOFD_020,send confirmation receipt,versturen ontvangstbevestiging,4534
+01_HOOFD_020,reception through OLO,ontvangst via OLO,1102
+01_HOOFD_030_1,send confirmation receipt,versturen ontvangstbevestiging,4477
+01_HOOFD_030_2,enter senddate acknowledgement,invoeren verzenddatum ontvangstbevestiging,4355
+01_HOOFD_065_1,send procedure confirmation,procedurebevestiging versturen,3450
+01_HOOFD_065_2,enter senddate procedure confirmation,invoeren verzenddatum procedurebevestiging,3292
+01_HOOFD_180,procedure change,procedure verandering,4957
+01_HOOFD_180,activities regular procedure,activiteiten reguliere procedure,456
+01_HOOFD_195,phase application receptive,fase aanvraag ontvankelijk,3911
+01_HOOFD_200,send letter in progress,brief in behandeling versturen,3856
+01_HOOFD_200,request complete,aanvraag volledig,1013
+01_HOOFD_330,procedure change,procedure verandering,3692
+01_HOOFD_330,activities regular procedure,activiteiten reguliere procedure,564
+01_HOOFD_370,assessment of content completed,inhoudelijke beoordeling afgerond,4057
+01_HOOFD_375,phase advice known,fase advies bekend,4730
+01_HOOFD_380,grounds for refusal,weigeringsgrond,4739
+01_HOOFD_430,ask stakeholders views,belanghebbenden zienswijzen vragen,4177
+01_HOOFD_480,by law,van rechtswege,4182
+01_HOOFD_490_1,creating environmental permit decision,aanmaken besluit omgevingsvergunning,4625
+01_HOOFD_490_2,decision date prior to decision,besluitdatum voorafgaand aan beschikking,2543
+01_HOOFD_490_2,generating decision environmental permit,genereren beschikking omgevingsvergunning,1873
+01_HOOFD_491,submit decision,beschikking voorleggen,2427
+01_HOOFD_491,register date environmental permit decision,registreren datum besluit omgevingsvergunning,536
+01_HOOFD_495,phase decision taken,fase besluit genomen,3660
+01_HOOFD_500,register objection and appeal periods,registreren bezwaar beroepstermijn,2857
+01_HOOFD_510_1,transcript decision environmental permit to stakeholders,afschrift beschikking omgevingsvergunning aan belanghebbenden,4455
+01_HOOFD_510_2,enter senddate decision environmental permit,invoeren verzenddatum beschikking omgevingsvergunning,4492
+02_DRZ_010,forward to the competent authority,doorsturen aan bevoegd gezag,3740
+03_GBH_005,applicant is stakeholder,aanvrager is belanghebbende,2922
+04_BPT_005,regular procedure without MER,reguliere procedure zonder MER,3728
+04_BPT_005,no permit required for application,aanvraag vergunningvrij,86
+08_AWB45_005,request complete,aanvraag volledig,3642
+09_AH_I_010,article 34  WABO applies,artikel 34 WABO van toepassing,4744
+11_AH_II_010,suspension ground applicable,aanhoudingsgrond van toepassing,3230

@@ -265,8 +265,8 @@ def label_from_counts(
     rates = a / m
     H = bool((rates >= s["high"]).any())
     L = bool((rates < s["low"]).any())
-    # If H or L is empty, even a tiny p-value cannot change the label; this saves
-    # many Monte Carlo tests during the binomial prediction.
+    # If H or L is empty, even a tiny p-value cannot change the label, so the
+    # (possibly Monte Carlo) test is skipped.
     if not (H and L):
         return (
             protocol.SYSTEMATIC
@@ -279,31 +279,6 @@ def label_from_counts(
     return (
         protocol.SYSTEMATIC if mu >= s["high"] else protocol.MODERATE if mu >= s["low"] else protocol.STABLE
     )
-
-
-def predicted_probability(
-    exposures, probabilities, J, expected, *, params=None, draws=2000, mc_draws=10000, seed=11
-):
-    """Probability that the designed label is obtained under binomial sampling.
-
-    Draws 2000 count vectors with the realized exposures and the designed rates and
-    applies the labelling rule.  `probabilities` are rates PER EXPOSED CASE; for E the
-    20 %-of-all-cases rate is converted to q_i = 0.20 n_i / m_i before calling this.
-    """
-    m = np.array(exposures, dtype=int)
-    q = np.array(probabilities, dtype=float)
-    if np.any((q < 0) | (q > 1)):
-        raise ValueError("Prediction probability must be between 0 and 1")
-    rng = np.random.default_rng(seed)
-    hits = 0
-    cache = {}
-    for counts in rng.binomial(m, q, size=(draws, len(m))):
-        key = tuple(int(x) for x in counts)
-        if key not in cache:
-            cache[key] = label_from_counts(counts, m, J, params, mc_draws, seed)
-        if cache[key] == expected:
-            hits += 1
-    return hits / draws
 
 
 def prepare_case_matrix(details, elements):

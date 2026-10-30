@@ -17,7 +17,6 @@ from fedexp.benchmark import (
     stream,
     truth_tables,
     label_from_counts,
-    predicted_probability,
     prepare_case_matrix,
     partition_case_tables,
     select_designs,
@@ -173,13 +172,6 @@ def test_single_activity_label_equals_the_full_profile():
     J = int(profile.J.iloc[0])
     a = profile[profile.element == "A"].iloc[0]
     assert J == 2 and a.label == label_from_counts([150, 40, 25], [1000] * 3, J)
-    assert (
-        0
-        <= predicted_probability(
-            [100] * 3, [0.3, 0.0, 0.0], 2, protocol.ORG_SPECIFIC, draws=10, mc_draws=50, seed=11
-        )
-        <= 1
-    )
 
 
 def test_random_partitions_regroup_stored_case_results():

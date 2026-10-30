@@ -1,0 +1,47 @@
+{
+  "organization": "BPIC15_1",
+  "local_file": "local_001.csv",
+  "rules_sha256": "e4a7b9a3917b154033d3b172625bc98a9ab37e63a1605dea97feae4f5bc0a054",
+  "model_sha256": "02b88d13c5bbc9d0efda503475a58fce8092295f9bd0ffc6e5987c8c644ba340",
+  "cases": 600,
+  "events": 26705,
+  "projected_events": 12939,
+  "alignment_seconds": 6464.2847717,
+  "mean_trace_fitness": 0.9772769972420756,
+  "mean_trace_fitness_with_out_of_model": 0.5313625405507514,
+  "out_of_model_events": 13766,
+  "log_fitness": 0.9751000746319289,
+  "sum_deviations": 367,
+  "sum_bwc": 14739,
+  "sum_trace_fitness": 586.3661983452454,
+  "fitness_valid": true,
+  "fitness_unavailable_reason": null,
+  "max_silent_moves": 58,
+  "empty_trace_deviations": 3,
+  "empty_trace_silent_moves": 10,
+  "perfectly_fitting_cases": 390,
+  "empty_projected_cases": 0,
+  "failed_cases": 0,
+  "tie_statistics": {
+    "raw": {
+      "cases": 600,
+      "events": 26705,
+      "pairs": 26105,
+      "tied_pairs": 11951,
+      "cases_with_tie": 589,
+      "date_only_events": 12025
+    },
+    "projected": {
+      "cases": 600,
+      "events": 12939,
+      "pairs": 12339,
+      "tied_pairs": 5296,
+      "cases_with_tie": 575,
+      "date_only_events": 5536
+    }
+  },
+  "case_level_sha256": "00f46c39da8edf9f7504ecabe34c4935ee31419a27258bb0511ed827a4104a1e",
+  "fitness_values": 600,
+  "reused_alignments": false,
+  "alignment_policy": "canonical(salt=0)"
+}

@@ -8,8 +8,14 @@ manifest (local_<j>.manifest.json).  The aggregator reads only these files.
    organizations and, when the shared configuration is given, equal to the values that
    follow from it (model fingerprint, alphabet, event mapping and order rule, costs,
    alignment algorithm and LP solver, selection policy and seed, indicator definitions,
-   n_min, code version, selection canary).  Missing or duplicated organizations or
-   activities and invalid counts (for example a_i(e) > n_i(e)) are rejected.
+   n_min, code version, selection canary).  Tables without a manifest, duplicate
+   organization names, duplicated activities in a table, organizations that report
+   different sets of activities and invalid counts (for example a_i(e) > n_i(e)) are
+   rejected.  The aggregator does not check that the rows cover every activity of the
+   shared activity set, and it does not compare the Python version recorded in the
+   manifests.  `local_step.py finalize` also checks that every expected organization
+   sent a table.  The thresholds and alpha are not in the manifests; the aggregator
+   applies them itself.
 2. Profile: <out>/profile.csv, local_rates.csv, threshold_grid.csv,
    threshold_grid_summary.csv, denominator_variant.csv and aggregation_meta.json.
 

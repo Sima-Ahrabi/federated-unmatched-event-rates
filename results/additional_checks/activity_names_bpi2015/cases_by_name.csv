@@ -1,0 +1,191 @@
+element,organization,name_en,exposed_cases,unmatched_cases
+01_HOOFD_010,BPIC15_1,register submission date request,1199,1
+01_HOOFD_010,BPIC15_2,register submission date request,830,0
+01_HOOFD_010,BPIC15_3,register submission date request,1409,1
+01_HOOFD_010,BPIC15_4,register submission date request,1052,0
+01_HOOFD_010,BPIC15_5,register submission date request,1154,0
+01_HOOFD_011,BPIC15_1,OLO messaging active,794,2
+01_HOOFD_011,BPIC15_2,OLO messaging active,590,37
+01_HOOFD_011,BPIC15_3,OLO messaging active,938,6
+01_HOOFD_011,BPIC15_4,OLO messaging active,722,1
+01_HOOFD_011,BPIC15_5,OLO messaging active,779,1
+01_HOOFD_015,BPIC15_1,phase application received,1199,1
+01_HOOFD_015,BPIC15_2,phase application received,829,0
+01_HOOFD_015,BPIC15_3,phase application received,1409,0
+01_HOOFD_015,BPIC15_4,phase application received,1051,2
+01_HOOFD_015,BPIC15_5,phase application received,1155,0
+01_HOOFD_020,BPIC15_1,reception through OLO,240,0
+01_HOOFD_020,BPIC15_1,send confirmation receipt,954,0
+01_HOOFD_020,BPIC15_2,reception through OLO,148,0
+01_HOOFD_020,BPIC15_2,send confirmation receipt,680,0
+01_HOOFD_020,BPIC15_3,reception through OLO,285,0
+01_HOOFD_020,BPIC15_3,send confirmation receipt,1123,0
+01_HOOFD_020,BPIC15_4,reception through OLO,176,0
+01_HOOFD_020,BPIC15_4,send confirmation receipt,874,1
+01_HOOFD_020,BPIC15_5,reception through OLO,253,0
+01_HOOFD_020,BPIC15_5,send confirmation receipt,902,0
+01_HOOFD_030_1,BPIC15_1,send confirmation receipt,1111,0
+01_HOOFD_030_1,BPIC15_2,send confirmation receipt,787,5
+01_HOOFD_030_1,BPIC15_3,send confirmation receipt,1350,2
+01_HOOFD_030_1,BPIC15_4,send confirmation receipt,125,0
+01_HOOFD_030_1,BPIC15_5,send confirmation receipt,1096,1
+01_HOOFD_030_2,BPIC15_1,enter senddate acknowledgement,1053,10
+01_HOOFD_030_2,BPIC15_2,enter senddate acknowledgement,781,90
+01_HOOFD_030_2,BPIC15_3,enter senddate acknowledgement,1315,36
+01_HOOFD_030_2,BPIC15_4,enter senddate acknowledgement,123,13
+01_HOOFD_030_2,BPIC15_5,enter senddate acknowledgement,1076,52
+01_HOOFD_065_1,BPIC15_1,send procedure confirmation,650,0
+01_HOOFD_065_1,BPIC15_2,send procedure confirmation,461,5
+01_HOOFD_065_1,BPIC15_3,send procedure confirmation,696,5
+01_HOOFD_065_1,BPIC15_4,send procedure confirmation,1002,2
+01_HOOFD_065_1,BPIC15_5,send procedure confirmation,615,2
+01_HOOFD_065_2,BPIC15_1,enter senddate procedure confirmation,651,10
+01_HOOFD_065_2,BPIC15_2,enter senddate procedure confirmation,460,22
+01_HOOFD_065_2,BPIC15_3,enter senddate procedure confirmation,597,49
+01_HOOFD_065_2,BPIC15_4,enter senddate procedure confirmation,943,60
+01_HOOFD_065_2,BPIC15_5,enter senddate procedure confirmation,615,21
+01_HOOFD_180,BPIC15_1,activities regular procedure,70,0
+01_HOOFD_180,BPIC15_1,procedure change,967,60
+01_HOOFD_180,BPIC15_2,activities regular procedure,45,0
+01_HOOFD_180,BPIC15_2,procedure change,717,10
+01_HOOFD_180,BPIC15_3,activities regular procedure,104,0
+01_HOOFD_180,BPIC15_3,procedure change,1164,103
+01_HOOFD_180,BPIC15_4,activities regular procedure,67,0
+01_HOOFD_180,BPIC15_4,procedure change,906,310
+01_HOOFD_180,BPIC15_5,activities regular procedure,96,0
+01_HOOFD_180,BPIC15_5,procedure change,991,30
+01_HOOFD_195,BPIC15_1,phase application receptive,790,2
+01_HOOFD_195,BPIC15_2,phase application receptive,606,3
+01_HOOFD_195,BPIC15_3,phase application receptive,971,2
+01_HOOFD_195,BPIC15_4,phase application receptive,749,5
+01_HOOFD_195,BPIC15_5,phase application receptive,791,3
+01_HOOFD_200,BPIC15_1,both names,4,3
+01_HOOFD_200,BPIC15_1,request complete,162,35
+01_HOOFD_200,BPIC15_1,send letter in progress,770,0
+01_HOOFD_200,BPIC15_2,both names,24,5
+01_HOOFD_200,BPIC15_2,request complete,107,20
+01_HOOFD_200,BPIC15_2,send letter in progress,577,3
+01_HOOFD_200,BPIC15_3,request complete,218,14
+01_HOOFD_200,BPIC15_3,send letter in progress,959,1
+01_HOOFD_200,BPIC15_4,both names,6,5
+01_HOOFD_200,BPIC15_4,request complete,141,21
+01_HOOFD_200,BPIC15_4,send letter in progress,737,5
+01_HOOFD_200,BPIC15_5,both names,4,4
+01_HOOFD_200,BPIC15_5,request complete,209,50
+01_HOOFD_200,BPIC15_5,send letter in progress,772,3
+01_HOOFD_330,BPIC15_1,activities regular procedure,114,0
+01_HOOFD_330,BPIC15_1,procedure change,725,0
+01_HOOFD_330,BPIC15_2,activities regular procedure,90,0
+01_HOOFD_330,BPIC15_2,procedure change,539,0
+01_HOOFD_330,BPIC15_3,activities regular procedure,132,0
+01_HOOFD_330,BPIC15_3,procedure change,912,0
+01_HOOFD_330,BPIC15_4,activities regular procedure,84,0
+01_HOOFD_330,BPIC15_4,procedure change,701,0
+01_HOOFD_330,BPIC15_5,activities regular procedure,135,0
+01_HOOFD_330,BPIC15_5,procedure change,734,0
+01_HOOFD_370,BPIC15_1,assessment of content completed,799,12
+01_HOOFD_370,BPIC15_2,assessment of content completed,587,27
+01_HOOFD_370,BPIC15_3,assessment of content completed,993,2
+01_HOOFD_370,BPIC15_4,assessment of content completed,774,29
+01_HOOFD_370,BPIC15_5,assessment of content completed,824,26
+01_HOOFD_375,BPIC15_1,phase advice known,929,1
+01_HOOFD_375,BPIC15_2,phase advice known,698,0
+01_HOOFD_375,BPIC15_3,phase advice known,1164,0
+01_HOOFD_375,BPIC15_4,phase advice known,867,0
+01_HOOFD_375,BPIC15_5,phase advice known,971,2
+01_HOOFD_380,BPIC15_1,grounds for refusal,927,0
+01_HOOFD_380,BPIC15_2,grounds for refusal,698,1
+01_HOOFD_380,BPIC15_3,grounds for refusal,1169,0
+01_HOOFD_380,BPIC15_4,grounds for refusal,874,0
+01_HOOFD_380,BPIC15_5,grounds for refusal,971,1
+01_HOOFD_430,BPIC15_1,ask stakeholders views,846,0
+01_HOOFD_430,BPIC15_2,ask stakeholders views,578,1
+01_HOOFD_430,BPIC15_3,ask stakeholders views,1057,5
+01_HOOFD_430,BPIC15_4,ask stakeholders views,791,0
+01_HOOFD_430,BPIC15_5,ask stakeholders views,894,2
+01_HOOFD_480,BPIC15_1,by law,850,0
+01_HOOFD_480,BPIC15_2,by law,577,0
+01_HOOFD_480,BPIC15_3,by law,1058,0
+01_HOOFD_480,BPIC15_4,by law,797,0
+01_HOOFD_480,BPIC15_5,by law,898,1
+01_HOOFD_490_1,BPIC15_1,creating environmental permit decision,921,0
+01_HOOFD_490_1,BPIC15_2,creating environmental permit decision,686,0
+01_HOOFD_490_1,BPIC15_3,creating environmental permit decision,1145,0
+01_HOOFD_490_1,BPIC15_4,creating environmental permit decision,867,1
+01_HOOFD_490_1,BPIC15_5,creating environmental permit decision,967,0
+01_HOOFD_490_2,BPIC15_1,decision date prior to decision,503,0
+01_HOOFD_490_2,BPIC15_1,generating decision environmental permit,363,0
+01_HOOFD_490_2,BPIC15_2,decision date prior to decision,393,0
+01_HOOFD_490_2,BPIC15_2,generating decision environmental permit,256,0
+01_HOOFD_490_2,BPIC15_3,decision date prior to decision,665,0
+01_HOOFD_490_2,BPIC15_3,generating decision environmental permit,441,0
+01_HOOFD_490_2,BPIC15_4,decision date prior to decision,473,0
+01_HOOFD_490_2,BPIC15_4,generating decision environmental permit,369,0
+01_HOOFD_490_2,BPIC15_5,decision date prior to decision,505,0
+01_HOOFD_490_2,BPIC15_5,generating decision environmental permit,434,1
+01_HOOFD_491,BPIC15_1,register date environmental permit decision,112,66
+01_HOOFD_491,BPIC15_1,submit decision,440,0
+01_HOOFD_491,BPIC15_2,register date environmental permit decision,80,4
+01_HOOFD_491,BPIC15_2,submit decision,386,0
+01_HOOFD_491,BPIC15_3,register date environmental permit decision,88,13
+01_HOOFD_491,BPIC15_3,submit decision,641,0
+01_HOOFD_491,BPIC15_4,register date environmental permit decision,115,5
+01_HOOFD_491,BPIC15_4,submit decision,456,0
+01_HOOFD_491,BPIC15_5,register date environmental permit decision,133,3
+01_HOOFD_491,BPIC15_5,submit decision,500,0
+01_HOOFD_495,BPIC15_1,phase decision taken,739,1
+01_HOOFD_495,BPIC15_2,phase decision taken,545,1
+01_HOOFD_495,BPIC15_3,phase decision taken,895,1
+01_HOOFD_495,BPIC15_4,phase decision taken,702,1
+01_HOOFD_495,BPIC15_5,phase decision taken,740,0
+01_HOOFD_500,BPIC15_1,register objection and appeal periods,560,62
+01_HOOFD_500,BPIC15_2,register objection and appeal periods,427,41
+01_HOOFD_500,BPIC15_3,register objection and appeal periods,744,100
+01_HOOFD_500,BPIC15_4,register objection and appeal periods,536,71
+01_HOOFD_500,BPIC15_5,register objection and appeal periods,586,84
+01_HOOFD_510_1,BPIC15_1,transcript decision environmental permit to stakeholders,895,109
+01_HOOFD_510_1,BPIC15_2,transcript decision environmental permit to stakeholders,662,161
+01_HOOFD_510_1,BPIC15_3,transcript decision environmental permit to stakeholders,1047,145
+01_HOOFD_510_1,BPIC15_4,transcript decision environmental permit to stakeholders,852,93
+01_HOOFD_510_1,BPIC15_5,transcript decision environmental permit to stakeholders,950,136
+01_HOOFD_510_2,BPIC15_1,enter senddate decision environmental permit,899,80
+01_HOOFD_510_2,BPIC15_2,enter senddate decision environmental permit,674,119
+01_HOOFD_510_2,BPIC15_3,enter senddate decision environmental permit,1060,122
+01_HOOFD_510_2,BPIC15_4,enter senddate decision environmental permit,853,99
+01_HOOFD_510_2,BPIC15_5,enter senddate decision environmental permit,958,219
+02_DRZ_010,BPIC15_1,forward to the competent authority,786,8
+02_DRZ_010,BPIC15_2,forward to the competent authority,580,41
+02_DRZ_010,BPIC15_3,forward to the competent authority,884,104
+02_DRZ_010,BPIC15_4,forward to the competent authority,720,19
+02_DRZ_010,BPIC15_5,forward to the competent authority,769,41
+03_GBH_005,BPIC15_1,applicant is stakeholder,169,15
+03_GBH_005,BPIC15_2,applicant is stakeholder,426,28
+03_GBH_005,BPIC15_3,applicant is stakeholder,909,16
+03_GBH_005,BPIC15_4,applicant is stakeholder,705,19
+03_GBH_005,BPIC15_5,applicant is stakeholder,713,21
+04_BPT_005,BPIC15_1,no permit required for application,22,2
+04_BPT_005,BPIC15_1,regular procedure without MER,780,15
+04_BPT_005,BPIC15_2,no permit required for application,25,1
+04_BPT_005,BPIC15_2,regular procedure without MER,576,49
+04_BPT_005,BPIC15_3,no permit required for application,17,0
+04_BPT_005,BPIC15_3,regular procedure without MER,896,112
+04_BPT_005,BPIC15_4,no permit required for application,9,0
+04_BPT_005,BPIC15_4,regular procedure without MER,712,24
+04_BPT_005,BPIC15_5,both names,1,0
+04_BPT_005,BPIC15_5,no permit required for application,12,0
+04_BPT_005,BPIC15_5,regular procedure without MER,762,94
+08_AWB45_005,BPIC15_1,request complete,605,8
+08_AWB45_005,BPIC15_2,request complete,461,3
+08_AWB45_005,BPIC15_3,request complete,774,16
+08_AWB45_005,BPIC15_4,request complete,540,8
+08_AWB45_005,BPIC15_5,request complete,601,23
+09_AH_I_010,BPIC15_1,article 34  WABO applies,929,45
+09_AH_I_010,BPIC15_2,article 34  WABO applies,698,39
+09_AH_I_010,BPIC15_3,article 34  WABO applies,1171,28
+09_AH_I_010,BPIC15_4,article 34  WABO applies,874,48
+09_AH_I_010,BPIC15_5,article 34  WABO applies,971,36
+11_AH_II_010,BPIC15_1,suspension ground applicable,658,26
+11_AH_II_010,BPIC15_2,suspension ground applicable,505,17
+11_AH_II_010,BPIC15_3,suspension ground applicable,764,22
+11_AH_II_010,BPIC15_4,suspension ground applicable,624,20
+11_AH_II_010,BPIC15_5,suspension ground applicable,670,6

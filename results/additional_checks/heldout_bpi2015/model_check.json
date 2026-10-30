@@ -1,0 +1,39 @@
+{
+  "file": "runs/heldout_bpi2015/reference_model.pnml",
+  "sha256": "094f77d9422334f3d428ef8e8eb1f538e982c5389601767be592fdc4b4c64d14",
+  "places": 65,
+  "transitions": 99,
+  "visible_transitions": 30,
+  "silent_transitions": 69,
+  "arcs": 216,
+  "requirements": {
+    "explicit_markings": true,
+    "unique_place_names": true,
+    "unique_transition_names": true,
+    "one_visible_transition_per_activity": true,
+    "unique_arcs": true,
+    "arcs_between_existing_nodes": true,
+    "ordinary_arcs": true,
+    "arc_weights": [
+      1
+    ]
+  },
+  "empty_trace": {
+    "optimal_cost": 30010,
+    "D": 3,
+    "Q": 10,
+    "Q_below_K": true,
+    "markings_searched": 14478,
+    "fewest_visible_transitions_of_a_complete_run": 3,
+    "silent_transitions_of_that_run": 10,
+    "selected_alignment": {
+      "cost": 30010,
+      "D": 3,
+      "Q": 10
+    },
+    "selected_equals_search": true
+  },
+  "pm4py_import_agrees": true,
+  "model_fingerprint": "c35e1298f8e1b95e08e4ab2e48102c2280215fd14fabadf9a23b11b0207ad1c8",
+  "discovery_reproduced": true
+}
